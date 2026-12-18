@@ -1,3 +1,4 @@
+// Native VYORA Android milestone — automatic device music-library scanning.
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import { ActivityIndicator, AppState, FlatList, Pressable, SafeAreaView, StatusBar, StyleSheet, Text, TextInput, View } from 'react-native';
 import * as MediaLibrary from 'expo-media-library';
