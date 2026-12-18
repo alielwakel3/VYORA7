@@ -85,7 +85,7 @@ export default function App() {
     try {
       setCurrent(song);
       player.replace({ uri: song.uri });
-      player.setActiveForLockScreen(true, { title: song.title, artist: song.artist, albumTitle: song.album }, { showNextTrack: true, showPreviousTrack: true });
+      player.setActiveForLockScreen(true, { title: song.title, artist: song.artist, albumTitle: song.album });
       player.play();
     } catch {
       setError('تعذر تشغيل الملف. قد تكون صيغته غير مدعومة.');
