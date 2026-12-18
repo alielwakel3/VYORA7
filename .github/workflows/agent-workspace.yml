@@ -39,6 +39,12 @@ jobs:
       - name: Install project dependencies without lifecycle scripts
         run: npm install --ignore-scripts --no-audit --no-fund
 
+      - name: Validate Expo dependency versions
+        run: npx expo install --check
+
+      - name: TypeScript type check
+        run: npx tsc --noEmit
+
       - name: Validate Expo app configuration
         run: npx expo config --type public
 
