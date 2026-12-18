@@ -22,16 +22,29 @@ export default function App() {
   const [liked, setLiked] = useState([]);
   const audioRef = useRef(null);
   const inputRef = useRef(null);
+  const shouldPlayRef = useRef(false);
+  const tracksRef = useRef(tracks);
   const activeTrack = useMemo(() => tracks.find((track) => track.id === activeId) || null, [tracks, activeId]);
 
   useEffect(() => {
     const audio = audioRef.current;
-    if (!audio || !activeTrack) return;
+    if (!audio) return;
+    if (!activeTrack) {
+      audio.pause();
+      audio.removeAttribute('src');
+      audio.load();
+      setCurrent(0);
+      setDuration(0);
+      return;
+    }
     audio.src = activeTrack.url;
     audio.load();
     setCurrent(0);
     setDuration(0);
-    if (playing) audio.play().catch(() => setPlaying(false));
+    if (shouldPlayRef.current) {
+      shouldPlayRef.current = false;
+      audio.play().catch(() => setPlaying(false));
+    }
   }, [activeId]);
 
   useEffect(() => {
@@ -41,7 +54,13 @@ export default function App() {
     audio.muted = muted;
   }, [volume, muted]);
 
-  useEffect(() => () => tracks.forEach((track) => URL.revokeObjectURL(track.url)), []);
+  useEffect(() => {
+    tracksRef.current = tracks;
+  }, [tracks]);
+
+  useEffect(() => () => {
+    tracksRef.current.forEach((track) => URL.revokeObjectURL(track.url));
+  }, []);
 
   const addFiles = (event) => {
     const files = Array.from(event.target.files || []).filter((file) =>
@@ -82,9 +101,17 @@ export default function App() {
   };
 
   const selectTrack = (id) => {
+    if (id === activeId) {
+      const audio = audioRef.current;
+      if (audio) {
+        audio.currentTime = 0;
+        audio.play().then(() => setPlaying(true)).catch(() => setPlaying(false));
+      }
+      return;
+    }
+    shouldPlayRef.current = true;
     setActiveId(id);
     setPlaying(true);
-    requestAnimationFrame(() => audioRef.current?.play().catch(() => setPlaying(false)));
   };
 
   const moveTrack = (direction) => {
