@@ -1,0 +1,46 @@
+name: VYORA Agent Workspace Check
+
+on:
+  push:
+    branches:
+      - nvidia-agent-skills
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: vyora-agent-workspace-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  safe-project-check:
+    name: Safe Expo project validation
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout selected branch
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Show runner and repository context
+        run: |
+          echo "Branch: ${GITHUB_REF_NAME}"
+          echo "Commit: ${GITHUB_SHA}"
+          node --version
+          npm --version
+          echo "Top-level files:"
+          ls -la
+
+      - name: Install project dependencies without lifecycle scripts
+        run: npm install --ignore-scripts --no-audit --no-fund
+
+      - name: Validate Expo app configuration
+        run: npx expo config --type public
+
+      - name: Check TypeScript compiler availability
+        run: npx tsc --version
