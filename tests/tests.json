@@ -1,0 +1,116 @@
+[
+  {
+    "name": "Read music tags and organize the local library",
+    "sanity": true,
+    "viewport": "mobile",
+    "covers": [
+      "Android file picker selection",
+      "multiple local audio and MP4 files",
+      "MP3 ID3 title artist album year and genre extraction",
+      "filename fallback when metadata is missing",
+      "artist-based sorting",
+      "library search by title artist album and filename",
+      "metadata persistence in IndexedDB",
+      "play and pause controls",
+      "Media Session lock-screen metadata and controls"
+    ],
+    "description": "Verifies VYORA reads embedded MP3 tags, falls back safely to filenames, and makes the resulting library searchable and organized.",
+    "steps": [
+      "Add MP3 files with ID3 tags and one file with no tags using the phone picker",
+      "Confirm title and artist are displayed from embedded metadata when available",
+      "Confirm a file without tags uses a sensible filename fallback",
+      "Search for a known artist or album and confirm matching tracks appear",
+      "Refresh the app and confirm the metadata remains available"
+    ],
+    "expected": "The library displays embedded MP3 title and artist details, sorts tracks by artist, supports searching metadata and retains it after reload; unsupported or missing tags fall back to filenames."
+  },
+  {
+    "name": "Navigate local tracks and adjust playback",
+    "viewport": "desktop",
+    "covers": [
+      "multiple local audio and MP4 files",
+      "previous and next track navigation",
+      "remove track from library",
+      "audio timeline seeking",
+      "volume adjustment",
+      "mute control"
+    ],
+    "description": "Verifies the local player queue and its playback controls.",
+    "steps": [
+      "Add two supported local media files",
+      "Choose the second track and navigate previous and next",
+      "Move the playback timeline",
+      "Adjust volume, toggle mute, and remove a track"
+    ],
+    "expected": "Track navigation, seeking, volume, mute, and removal update the player and library."
+  },
+  {
+    "name": "Search YouTube and open official playback and download options",
+    "viewport": "mobile",
+    "covers": [
+      "YouTube Data API search",
+      "rendered video search results",
+      "official embedded YouTube player",
+      "YouTube official watch-page options",
+      "YouTube listening history",
+      "no YouTube audio extraction or unauthorized downloading"
+    ],
+    "description": "Verifies YouTube results play in the official embedded player and the separate options action opens the official YouTube page.",
+    "steps": [
+      "Search for a known song or artist",
+      "Submit the search and choose one returned video result",
+      "Confirm the official YouTube player is shown",
+      "Choose the YouTube options action on a result",
+      "Confirm the official YouTube watch page opens"
+    ],
+    "expected": "Search and official playback work; the options action opens YouTube itself and VYORA does not extract or download YouTube media."
+  },
+  {
+    "name": "Download a permitted direct audio file for offline listening",
+    "viewport": "mobile",
+    "covers": [
+      "HTTPS direct media URL validation",
+      "direct audio and MP4 file download",
+      "download progress and cancellation",
+      "downloaded file saved to IndexedDB",
+      "downloaded items listed in a dedicated sidebar section",
+      "download copy saved to device Downloads folder",
+      "offline playback from VYORA library",
+      "CORS and unsupported file error feedback"
+    ],
+    "description": "Verifies a permitted direct media URL downloads into device storage and VYORA's local library for offline playback.",
+    "steps": [
+      "Paste a working HTTPS direct MP3 URL from a site that permits downloading",
+      "Start the download and observe progress",
+      "Wait for the file to finish and verify it appears in the VYORA library",
+      "Turn off the network and play the saved track",
+      "Verify the downloaded copy is available in the device Downloads folder"
+    ],
+    "expected": "The permitted file is saved in the app's IndexedDB library for offline playback and the browser initiates a device download; unsupported or CORS-blocked URLs show a clear error."
+  },
+  {
+    "name": "Save favorites playlists history and local library across reloads",
+    "viewport": "mobile",
+    "covers": [
+      "favorite persistence",
+      "playlist creation",
+      "adding tracks to playlists",
+      "playlist persistence",
+      "local media IndexedDB persistence",
+      "listening history persistence",
+      "expanded player controls",
+      "mobile library navigation"
+    ],
+    "description": "Verifies music organization and saved local files remain available after reloading the app.",
+    "steps": [
+      "Add a valid local MP3 or MP4 file",
+      "Mark the track as a favorite",
+      "Create a playlist and add the track to it",
+      "Play the track and open listening history",
+      "Open the expanded player",
+      "Refresh the app",
+      "Reopen favorites and the playlist"
+    ],
+    "expected": "The saved local file remains in the library, favorite status and playlist membership remain, listening history is retained, and the expanded player controls work."
+  }
+]
